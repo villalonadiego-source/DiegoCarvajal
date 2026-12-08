@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ven a Cristo · 7 días</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;700&display=swap">
+<style>
+:root{
+  --ground:#F3F6F8; --surface:#FFFFFF; --ink:#18242F; --muted:#56687A;
+  --line:#D9E1E8; --accent:#B7862A; --accent-soft:#F4E9D2; --sky:#3E6E8C; --sky-soft:#E3EDF3;
+  --done:#3C7A5A;
+  --serif:"Cormorant", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Karla", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0E151C; --surface:#16212B; --ink:#E7EDF2; --muted:#9AAAB8;
+    --line:#26343F; --accent:#E1B45A; --accent-soft:#2E2718; --sky:#8DB8D4; --sky-soft:#1A2A36; --done:#7CC39C;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0E151C; --surface:#16212B; --ink:#E7EDF2; --muted:#9AAAB8;
+  --line:#26343F; --accent:#E1B45A; --accent-soft:#2E2718; --sky:#8DB8D4; --sky-soft:#1A2A36; --done:#7CC39C;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;padding-inline:20px;padding-block:0 64px}
+.wrap{max-width:760px;margin:0 auto}
+a{color:var(--sky)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:12px}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang button{border:0;background:none;color:var(--muted);padding:6px 14px;font-size:14px;font-weight:700}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+
+.hero{padding-block:36px 28px;position:relative}
+.hero::before{content:"";position:absolute;inset:-10px -40px auto auto;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);z-index:0;pointer-events:none}
+.hero>*{position:relative}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(44px,9vw,72px);line-height:1;margin:0 0 18px;text-wrap:balance}
+.hero h1 em{color:var(--accent);font-style:italic;font-weight:500}
+.hero p{max-width:58ch;margin:0 0 22px;color:var(--muted)}
+.verse{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.35;margin:0;max-width:34ch}
+.ref{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;letter-spacing:.04em;text-decoration:none}
+.ref:hover{text-decoration:underline}
+
+.progress{display:flex;align-items:center;gap:14px;margin-block:10px 8px;flex-wrap:wrap}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;flex:1;min-width:260px}
+.day-btn{aspect-ratio:1;max-width:100%;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  font-weight:700;font-size:16px;display:grid;place-items:center;position:relative;transition:transform .15s}
+.day-btn:hover{transform:translateY(-2px)}
+.day-btn[aria-current="true"]{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.day-btn.done{background:var(--done);border-color:var(--done);color:var(--surface)}
+.count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,40px);margin-top:18px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.card h2{font-family:var(--serif);font-size:clamp(34px,6vw,46px);line-height:1.05;margin:4px 0 20px;font-weight:600;text-wrap:balance}
+blockquote{margin:0 0 22px;padding:0 0 0 18px;border-left:2px solid var(--accent)}
+blockquote p{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.4;margin:0}
+.body-text{margin:0 0 24px;max-width:62ch}
+.invite{background:var(--sky-soft);border-radius:12px;padding:16px 18px;margin-bottom:24px}
+.invite h3{margin:0 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}
+.invite p{margin:0}
+.deep{margin:0 0 26px;padding-top:18px;border-top:1px solid var(--line)}
+.deep>h3{margin:0 0 12px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.deep-row{display:grid;grid-template-columns:170px 1fr;gap:4px 18px;padding-block:10px;border-bottom:1px dashed var(--line)}
+.deep-row:last-child{border-bottom:0}
+.deep-k{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;padding-top:3px}
+.deep-v{margin:0}
+.deep-quote{font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4}
+.deep-by{display:block;font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-top:4px}
+@media (max-width:560px){.deep-row{grid-template-columns:1fr}}
+label{display:block;font-weight:700;margin-bottom:8px}
+textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--ground);color:var(--ink);
+  font:inherit;font-size:16px;padding:12px 14px;resize:vertical}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;align-items:center}
+.primary{border:0;background:var(--ink);color:var(--ground);padding:12px 20px;border-radius:999px;font-weight:700}
+.primary.is-done{background:var(--done)}
+.ghost{border:1px solid var(--line);background:none;color:var(--ink);padding:11px 18px;border-radius:999px;font-weight:500}
+.ghost:disabled{opacity:.4;cursor:default}
+
+.section{margin-top:56px}
+.section h2{font-family:var(--serif);font-size:36px;font-weight:600;margin:0 0 10px}
+.testimony{border-radius:14px;padding:20px 22px;background:var(--accent-soft)}
+.testimony p{margin:0;font-family:var(--serif);font-size:22px;line-height:1.4}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand" data-i18n="brand"></span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="lang-es" data-lang="es">ES</button>
+      <button id="lang-en" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n-html="title"></h1>
+    <p data-i18n="intro"></p>
+    <p class="verse" data-i18n="heroVerse"></p>
+    <a class="ref" id="hero-ref" target="_blank" rel="noopener"></a>
+  </section>
+
+  <div class="progress">
+    <div class="days" id="days" role="tablist"></div>
+    <span class="count" id="count"></span>
+  </div>
+
+  <article class="card" id="card" aria-live="polite">
+    <p class="eyebrow" id="d-eyebrow"></p>
+    <h2 id="d-title"></h2>
+    <blockquote><p id="d-verse"></p><a class="ref" id="d-ref" target="_blank" rel="noopener"></a></blockquote>
+    <p class="body-text" id="d-body"></p>
+    <div class="invite"><h3 data-i18n="inviteLabel"></h3><p id="d-action"></p></div>
+    <section class="deep" id="deep">
+      <h3 data-i18n="deepLabel"></h3>
+      <div class="deep-row" id="row-hymn"><span class="deep-k" data-i18n="hymnLabel"></span><p class="deep-v" id="d-hymn"></p></div>
+      <div class="deep-row" id="row-quote"><span class="deep-k" data-i18n="quoteLabel"></span>
+        <p class="deep-v"><span class="deep-quote" id="d-quote"></span><span class="deep-by"><a id="d-quote-by" target="_blank" rel="noopener"></a></span></p></div>
+      <div class="deep-row" id="row-ask"><span class="deep-k" data-i18n="askLabel"></span><p class="deep-v" id="d-ask"></p></div>
+    </section>
+    <label for="journal" id="d-prompt"></label>
+    <textarea id="journal"></textarea>
+    <p class="hint" data-i18n="saved"></p>
+    <div class="actions">
+      <button class="primary" id="toggle-done"></button>
+      <button class="ghost" id="prev"></button>
+      <button class="ghost" id="next"></button>
+    </div>
+  </article>
+
+  <section class="section">
+    <h2 data-i18n="whyTitle"></h2>
+    <div class="testimony"><p data-i18n="testimony"></p></div>
+  </section>
+
+  <footer data-i18n="footer"></footer>
+</div>
+
+<script>
+const REF = (vol, book, ch, v) => lang => `https://www.churchofjesuschrist.org/study/scriptures/${vol}/${book}/${ch}?lang=${lang==='es'?'spa':'eng'}&id=p${v}#p${v}`;
+
+const T = {
+  es:{
+    brand:"Proyecto de religión",
+    title:"Ven a <em>Cristo</em><br>en 7 días",
+    intro:"Una invitación sencilla para cada día de la semana, basada en el Libro de Mormón: una escritura, una reflexión breve y algo concreto que hacer. No tienes que tenerlo todo resuelto para empezar. Solo da el primer paso.",
+    heroVerse:"“Sí, venid a Cristo, y perfeccionaos en él”",
+    heroRef:"Moroni 10:32",
+    day:"Día", of:"de",
+    progress:n=>`${n} de 7 completados`,
+    inviteLabel:"Tu invitación de hoy",
+    deepLabel:"Para profundizar", hymnLabel:"Himno sugerido", quoteLabel:"De la conferencia general", askLabel:"Para conversar en familia o con amigos",
+    saved:"Lo que escribas se guarda solo en este navegador. Nadie más lo ve.",
+    markDone:"Marcar como hecho", isDone:"✓ Completado",
+    prev:"← Anterior", next:"Siguiente →",
+    whyTitle:"Por qué hice esta página",
+    testimony:"Hay momentos en la vida en los que nuestro día a día se vuelve tan complicado que nos cuesta dedicarle tiempo a Jesucristo. Hice esta página con el propósito de ayudar a las personas a tomar una pequeña pausa en su día a día, para conectar con el Espíritu y, aunque sea por un momento, recordarlo a Él.",
+    footer:"Hecho por Diego para su clase de religión. Todas las escrituras son del Libro de Mormón. Los enlaces de las escrituras abren en churchofjesuschrist.org."
+  },
+  en:{
+    brand:"Religion project",
+    title:"Come unto <em>Christ</em><br>in 7 days",
+    intro:"A simple invitation for each day of the week, based on the Book of Mormon: a scripture, a short reflection, and one concrete thing to do. You don't need to have everything figured out to start. Just take the first step.",
+    heroVerse:"“Yea, come unto Christ, and be perfected in him”",
+    heroRef:"Moroni 10:32",
+    day:"Day", of:"of",
+    progress:n=>`${n} of 7 completed`,
+    inviteLabel:"Today's invitation",
+    deepLabel:"Go deeper", hymnLabel:"Suggested hymn", quoteLabel:"From general conference", askLabel:"To talk about with family or friends",
+    saved:"What you write is saved only in this browser. No one else can see it.",
+    markDone:"Mark as done", isDone:"✓ Completed",
+    prev:"← Previous", next:"Next →",
+    whyTitle:"Why I made this page",
+    testimony:"There are times in life when our day-to-day gets so busy that it's hard to make time for Jesus Christ. I made this page to help people take a small pause in their day, so they can connect with the Spirit and remember Him, even if just for a moment.",
+    footer:"Made by Diego for his religion class. All scriptures are from the Book of Mormon. Scripture links open on churchofjesuschrist.org."
+  }
+};
+const heroLink = REF('bofm','moro',10,32);
+
+const DAYS = [
+  { link:REF("bofm","2-ne",26,33),
+    es:{t:"Ven tal como eres", ref:"2 Nefi 26:33", v:"“…él invita a todos ellos a que vengan a él y participen de su bondad; y a nadie de los que a él vienen desecha…”", b:"Nefi enseña que el Señor invita a todos, sin excepción, y que no rechaza a nadie que venga a Él. No tenemos que arreglarlo todo antes de acercarnos. Su invitación es para ti tal como eres hoy.", a:"Escribe en un papel una cosa que te pesa en este momento. Luego ora y cuéntasela al Padre en el nombre de Cristo, con tus propias palabras.", p:"¿Qué estás cargando ahora mismo?"},
+    en:{t:"Come as you are", ref:"2 Nephi 26:33", v:"“…he inviteth them all to come unto him and partake of his goodness; and he denieth none that come unto him…”", b:"Nephi teaches that the Lord invites everyone, without exception, and turns away no one who comes to Him. We don't have to fix everything before coming closer. His invitation is for you, just as you are today.", a:"Write down one thing that feels heavy right now. Then pray and tell Heavenly Father about it in Christ's name, in your own words.", p:"What are you carrying right now?"} },
+  { link:REF("bofm","enos",1,4),
+    es:{t:"Habla con Él", ref:"Enós 1:4", v:"“Y mi alma tuvo hambre; y me arrodillé ante mi Hacedor, y clamé a él con potente oración y súplica por mi propia alma…”", b:"Enós fue a cazar al bosque y, recordando las palabras de su padre, sintió hambre en el alma. Oró todo el día y hasta la noche, y el Señor le respondió. La oración no tiene que ser perfecta, tiene que ser sincera.", a:"Busca un lugar tranquilo y ora en voz alta durante cinco minutos. Después quédate un minuto en silencio, solo escuchando.", p:"¿Qué pensamientos o sentimientos llegaron en ese minuto de silencio?"},
+    en:{t:"Talk with Him", ref:"Enos 1:4", v:"“And my soul hungered; and I kneeled down before my Maker, and I cried unto him in mighty prayer and supplication for mine own soul…”", b:"Enos went hunting in the forest and, remembering his father's words, felt his soul hunger. He prayed all day and into the night, and the Lord answered him. Prayer doesn't have to be perfect, it has to be sincere.", a:"Find a quiet place and pray out loud for five minutes. Then stay silent for one more minute, just listening.", p:"What thoughts or feelings came during that quiet minute?"} },
+  { link:REF("bofm","2-ne",25,26),
+    es:{t:"Búscalo en las escrituras", ref:"2 Nefi 25:26", v:"“Y hablamos de Cristo, nos regocijamos en Cristo, predicamos de Cristo, profetizamos de Cristo…”", b:"Todo el Libro de Mormón es otro testamento de Jesucristo. En sus páginas podemos conocerlo mejor: cómo habla, cómo trata a las personas y qué promete.", a:"Lee un capítulo completo del Libro de Mormón (por ejemplo 3 Nefi 11 o Mosíah 3) y subraya cada vez que se menciona a Cristo o algo que Él hace.", p:"¿Qué aprendiste sobre Él en ese capítulo?"},
+    en:{t:"Find Him in the scriptures", ref:"2 Nephi 25:26", v:"“And we talk of Christ, we rejoice in Christ, we preach of Christ, we prophesy of Christ…”", b:"The whole Book of Mormon is another testament of Jesus Christ. In its pages we can get to know Him better: how He speaks, how He treats people, and what He promises.", a:"Read one full chapter of the Book of Mormon (for example 3 Nephi 11 or Mosiah 3) and underline every time Christ is mentioned or something He does.", p:"What did you learn about Him in that chapter?"} },
+  { link:REF("bofm","mosiah",2,17),
+    es:{t:"Sirve en silencio", ref:"Mosíah 2:17", v:"“…cuando os halláis al servicio de vuestros semejantes, solo estáis al servicio de vuestro Dios.”", b:"El rey Benjamín era rey y aun así trabajaba con sus propias manos para servir a su pueblo. Cuando servimos a otros, empezamos a ver a las personas como Cristo las ve.", a:"Haz hoy un acto de servicio que nadie te pidió, y no se lo cuentes a nadie.", p:"¿A quién serviste y cómo te sentiste después?"},
+    en:{t:"Serve quietly", ref:"Mosiah 2:17", v:"“…when ye are in the service of your fellow beings ye are only in the service of your God.”", b:"King Benjamin was a king, and still he worked with his own hands to serve his people. When we serve others, we start to see people the way Christ sees them.", a:"Do one act of service today that no one asked for, and don't tell anyone about it.", p:"Who did you serve, and how did you feel afterward?"} },
+  { link:REF("bofm","alma",36,20),
+    es:{t:"Da un paso hacia Él", ref:"Alma 36:20", v:"“Y, ¡oh qué gozo, y qué luz tan maravillosa fue la que vi! Sí, mi alma se llenó de un gozo tan profundo como lo había sido mi dolor.”", b:"Alma pasó tres días atormentado por sus pecados, hasta que recordó lo que su padre enseñaba sobre Jesucristo y clamó a Él por misericordia. Su dolor se convirtió en un gozo igual de grande. Arrepentirse es volverse hacia Cristo, y siempre trae esperanza.", a:"Elige un hábito pequeño que te aleja de Él y reemplázalo hoy por algo que te acerque. Pídele ayuda para lograrlo.", p:"¿Qué quieres cambiar y cómo te puede ayudar Él?"},
+    en:{t:"Take a step toward Him", ref:"Alma 36:20", v:"“And oh, what joy, and what marvelous light I did behold; yea, my soul was filled with joy as exceeding as was my pain!”", b:"Alma spent three days tormented by his sins, until he remembered what his father taught about Jesus Christ and cried out to Him for mercy. His pain turned into joy just as great. Repentance means turning toward Christ, and it always brings hope.", a:"Pick one small habit that pulls you away from Him and replace it today with something that brings you closer. Ask Him to help you.", p:"What do you want to change, and how can He help you?"} },
+  { link:REF("bofm","moro",7,47),
+    es:{t:"Ama como Él ama", ref:"Moroni 7:47", v:"“…la caridad es el amor puro de Cristo, y permanece para siempre; y a quien la posea en el postrer día, le irá bien.”", b:"Mormón enseña que la caridad es el amor puro de Cristo, y en el versículo siguiente nos invita a pedirla al Padre con toda la energía de nuestro corazón. No es solo un sentimiento: es amar a los demás como Él nos ama, y eso incluye perdonar.", a:"Escríbele a alguien con quien has perdido contacto, o decide perdonar en tu corazón a alguien que te hirió.", p:"¿A quién pensaste hoy y qué hiciste?"},
+    en:{t:"Love as He loves", ref:"Moroni 7:47", v:"“But charity is the pure love of Christ, and it endureth forever; and whoso is found possessed of it at the last day, it shall be well with him.”", b:"Mormon teaches that charity is the pure love of Christ, and in the next verse he invites us to pray to the Father for it with all the energy of our hearts. It isn't just a feeling: it's loving others the way He loves us, and that includes forgiving.", a:"Reach out to someone you've lost touch with, or decide to forgive, in your heart, someone who hurt you.", p:"Who came to mind today, and what did you do?"} },
+  { link:REF("bofm","3-ne",18,24),
+    es:{t:"Comparte tu luz", ref:"3 Nefi 18:24", v:"“Alzad, pues, vuestra luz para que brille ante el mundo. He aquí, yo soy la luz que debéis sostener en alto…”", b:"Cuando Jesús visitó a los nefitas, les enseñó que la luz que debemos alzar no es nuestra: es Él. Al compartir lo que Cristo ha hecho por nosotros, ayudamos a otros a dar su propio primer paso.", a:"Cuéntale a una persona algo que aprendiste esta semana, o compártele esta página e invítala a hacer el reto.", p:"¿Qué vas a seguir haciendo después de estos 7 días?"},
+    en:{t:"Share your light", ref:"3 Nephi 18:24", v:"“Therefore, hold up your light that it may shine unto the world. Behold I am the light which ye shall hold up…”", b:"When Jesus visited the Nephites, He taught them that the light we hold up isn't ours: it's Him. When we share what Christ has done for us, we help others take their own first step.", a:"Tell one person something you learned this week, or share this page and invite them to try the challenge.", p:"What will you keep doing after these 7 days?"} }
+];
+
+// ===== PARA PROFUNDIZAR =====
+// Diego: aquí va el contenido extra de cada día (Día 1 arriba, Día 7 abajo).
+// Si un campo está vacío ("") esa fila no aparece en la página.
+// hymn: nombre y número del himno. quote: la cita; by: quién la dijo y el discurso; link: enlace al discurso (opcional).
+const DEEP = [
+  { hymn:{es:"Himno 61 · Venid a mí", en:"Hymn 116 · Come, Follow Me"},
+    quote:{es:"Vengan como son, nos dice el amoroso Padre a cada uno de nosotros, pero añade: “No planeen permanecer como son”.", en:"“Come as you are,” a loving Father says to each of us, but He adds, “Don’t plan to stay as you are.”",
+      by:{es:"Élder Jeffrey R. Holland, “Las canciones que se cantan y las que no se cantan”, abril de 2017", en:"Elder Jeffrey R. Holland, “Songs Sung and Unsung,” April 2017"}, link:""},
+    ask:{es:"¿Qué cargas suelen llevar las personas de nuestra edad, y cómo puede ayudarnos Cristo con ellas?", en:"What burdens do people our age usually carry, and how can Christ help with them?"} },
+  { hymn:{es:"Himno 78 · Oh dulce, grata oración", en:"Hymn 142 · Sweet Hour of Prayer"},
+    quote:{es:"No te preocupes si expresas con torpeza lo que sientes, sólo habla a tu compasivo y comprensivo Padre. Tú eres Su preciado hijo a quien Él ama plenamente y desea ayudar.", en:"Don’t worry about your clumsily expressed feelings. Just talk to your compassionate, understanding Father. You are His precious child whom He loves perfectly and wants to help.",
+      by:{es:"Élder Richard G. Scott, “Utilizar el don supremo de la oración”, abril de 2007", en:"Elder Richard G. Scott, “Using the Supernal Gift of Prayer,” April 2007"}, link:""},
+    ask:{es:"¿Alguna vez sentiste que una oración fue contestada? ¿Cómo lo supiste?", en:"Have you ever felt a prayer was answered? How did you know?"} },
+  { hymn:{es:"Himno 180 · Al leer las Escrituras", en:"Hymn 277 · As I Search the Holy Scriptures"},
+    quote:{es:"Las Escrituras enseñan y testifican de Jesucristo; nos enseñan todo lo que necesitamos saber y hacer para volver a la presencia del Salvador.", en:"The scriptures teach and testify of Jesus Christ. They teach us all that we need to know and do to return to the presence of the Savior.",
+      by:{es:"Élder L. Lionel Kendrick, “Escudriñad las Escrituras”, abril de 1993", en:"Elder L. Lionel Kendrick, “Search the Scriptures,” April 1993"}, link:""},
+    ask:{es:"¿Cuál es tu historia favorita de la vida de Jesús y qué te enseña sobre Él?", en:"What is your favorite story from Jesus's life, and what does it teach you about Him?"} },
+  { hymn:{es:"Himno 141 · ¿En el mundo he hecho bien?", en:"Hymn 223 · Have I Done Any Good?"},
+    quote:{es:"Siempre habrá personas con necesidades, y cada uno de nosotros puede hacer algo para ayudar a alguien.", en:"The needs of others are ever present, and each of us can do something to help someone.",
+      by:{es:"Presidente Thomas S. Monson, “¿Qué he hecho hoy por alguien?”, octubre de 2009", en:"President Thomas S. Monson, “What Have I Done for Someone Today?,” October 2009"}, link:""},
+    ask:{es:"¿Quién te ha servido de una forma que te recordó a Cristo?", en:"Who has served you in a way that reminded you of Christ?"} },
+  { hymn:{es:"Himno 118 · Asombro me da", en:"Hymn 193 · I Stand All Amazed"},
+    quote:{es:"No existe elección, pecado o error que ustedes o cualquier otra persona pueda cometer que cambie Su amor por ustedes o por ellos.", en:"There is no choice, sin, or mistake that you or anyone else can make that will change His love for you or for them.",
+      by:{es:"Élder Ronald A. Rasband, “Asombro me da”, octubre de 2015", en:"Elder Ronald A. Rasband, “I Stand All Amazed,” October 2015"}, link:""},
+    ask:{es:"¿Por qué crees que el arrepentimiento trae esperanza y no solo culpa?", en:"Why do you think repentance brings hope and not just guilt?"} },
+  { hymn:{es:"Himno 203 · Amad a otros", en:"Hymn 308 · Love One Another"},
+    quote:{es:"El amor sin servicio es como la fe sin obras; en verdad está muerto.", en:"Love without service is like faith without works; it is dead.",
+      by:{es:"Élder José L. Alonso, “Amémonos unos a otros como Él nos ha amado”, octubre de 2017", en:"Elder José L. Alonso, “Love One Another as He Has Loved Us,” October 2017"}, link:""},
+    ask:{es:"¿Qué hace difícil amar a algunas personas, y qué haría Jesús en esos momentos?", en:"What makes some people hard to love, and what would Jesus do in those moments?"} },
+  { hymn:{es:"Himno 138 · Señor, yo te seguiré", en:"Hymn 220 · Lord, I Would Follow Thee"},
+    quote:{es:"Si desea dar su luz a los demás, uno tiene que resplandecer.", en:"If you want to give your light to others, you have to glow yourself.",
+      by:{es:"Presidente Thomas S. Monson, citado por la hermana Neill F. Marriott en “Compartir su luz”, octubre de 2014", en:"President Thomas S. Monson, quoted by Sister Neill F. Marriott in “Sharing Your Light,” October 2014"}, link:""},
+    ask:{es:"¿Qué persona ha sido una luz para ti, y qué hacía diferente?", en:"Who has been a light for you, and what did they do differently?"} }
+];
+
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let lang = store.get('vac-lang', (navigator.language||'es').startsWith('en') ? 'en' : 'es');
+let current = store.get('vac-current', 0);
+let done = store.get('vac-done', [false,false,false,false,false,false,false]);
+let notes = store.get('vac-notes', ['','','','','','','']);
+
+const $ = id => document.getElementById(id);
+
+function renderStatic(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t[el.dataset.i18n]);
+  document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = t[el.dataset.i18nHtml]);
+  $('hero-ref').textContent = t.heroRef; $('hero-ref').href = heroLink(lang);
+  $('lang-es').setAttribute('aria-pressed', lang==='es'); $('lang-en').setAttribute('aria-pressed', lang==='en');
+  $('prev').textContent = t.prev; $('next').textContent = t.next;
+}
+function renderDays(){
+  const box = $('days'); box.innerHTML = '';
+  DAYS.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'day-btn' + (done[i] ? ' done' : '');
+    b.textContent = done[i] ? '✓' : i+1;
+    b.setAttribute('role','tab');
+    b.setAttribute('aria-label', `${T[lang].day} ${i+1}`);
+    b.setAttribute('aria-current', i===current);
+    b.onclick = () => { current = i; store.set('vac-current', i); render(); };
+    box.appendChild(b);
+  });
+  $('count').textContent = T[lang].progress(done.filter(Boolean).length);
+}
+function renderDay(){
+  const d = DAYS[current][lang], t = T[lang];
+  $('d-eyebrow').textContent = `${t.day} ${current+1} ${t.of} 7`;
+  $('d-title').textContent = d.t;
+  $('d-verse').textContent = d.v;
+  $('d-ref').textContent = d.ref; $('d-ref').href = DAYS[current].link(lang);
+  $('d-body').textContent = d.b;
+  $('d-action').textContent = d.a;
+  $('d-prompt').textContent = d.p;
+  const x = DEEP[current];
+  $('d-hymn').textContent = x.hymn[lang];
+  $('row-hymn').hidden = !x.hymn[lang];
+  $('d-quote').textContent = x.quote[lang] ? `“${x.quote[lang]}”` : '';
+  $('d-quote-by').textContent = x.quote.by[lang];
+  if (x.quote.link) $('d-quote-by').href = x.quote.link; else $('d-quote-by').removeAttribute('href');
+  $('row-quote').hidden = !x.quote[lang];
+  $('d-ask').textContent = x.ask[lang];
+  $('row-ask').hidden = !x.ask[lang];
+  $('deep').hidden = !x.hymn[lang] && !x.quote[lang] && !x.ask[lang];
+  $('journal').value = notes[current] || '';
+  const btn = $('toggle-done');
+  btn.textContent = done[current] ? t.isDone : t.markDone;
+  btn.classList.toggle('is-done', done[current]);
+  $('prev').disabled = current===0; $('next').disabled = current===6;
+}
+function render(){ renderStatic(); renderDays(); renderDay(); }
+
+$('journal').addEventListener('input', e => { notes[current] = e.target.value; store.set('vac-notes', notes); });
+$('toggle-done').onclick = () => { done[current] = !done[current]; store.set('vac-done', done); renderDays(); renderDay(); };
+$('prev').onclick = () => { if(current>0){ current--; store.set('vac-current', current); render(); } };
+$('next').onclick = () => { if(current<6){ current++; store.set('vac-current', current); render(); } };
+document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; store.set('vac-lang', lang); render(); });
+
+render();
+</script>
+
+</body>
+</html>
